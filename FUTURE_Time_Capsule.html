@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050914">
+<title>FUTURE — Beyond Time</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+:root{--bg:#050914;--blue:#48baff;--cyan:#71e5ff;--text:#f2f7ff;--muted:#8494aa;--border:rgba(132,190,255,.13)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif;min-height:100vh;overflow-x:hidden}
+#particles{position:fixed;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none}
+.ambient{position:fixed;width:500px;height:500px;border-radius:50%;filter:blur(140px);opacity:.12;z-index:-1;pointer-events:none}
+.ambient.one{background:#087fff;top:-250px;left:-150px}.ambient.two{background:#00c9e9;right:-250px;top:50%}
+header{height:76px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:20;background:rgba(5,9,20,.78);backdrop-filter:blur(24px);border-bottom:1px solid var(--border)}
+.logo{font-size:23px;font-weight:900;letter-spacing:6px}.logo span{color:var(--cyan)}
+.header-right{display:flex;align-items:center;gap:20px}.live{font-size:10px;color:#69e8b1;letter-spacing:2px}.live:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#69e8b1;box-shadow:0 0 12px #69e8b1;margin-right:8px}
+.avatar{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#1263a5,#67ddff);color:white;font-weight:800;box-shadow:0 0 25px #178aff50}
+.container{width:90%;max-width:1180px;margin:auto}
+.hero{min-height:540px;display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:30px;padding:65px 0}
+.eyebrow{font-size:10px;letter-spacing:4px;color:var(--cyan);margin-bottom:25px;display:flex;align-items:center;gap:12px}.eyebrow:before{content:"";width:30px;height:1px;background:var(--cyan)}
+.hero h1{font-size:clamp(45px,7vw,82px);line-height:1.02;letter-spacing:-5px;font-weight:800}
+.gradient{background:linear-gradient(100deg,#fff 10%,#65caff 55%,#a2f2ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-desc{color:var(--muted);line-height:1.9;font-size:14px;max-width:460px;margin-top:24px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.btn{padding:14px 22px;border-radius:10px;font-weight:700;font-size:12px;cursor:pointer;transition:.3s}
+.btn-primary{border:1px solid #63d6ff;background:linear-gradient(110deg,#1887ed,#61d9ff);color:#04101e;box-shadow:0 0 30px #148cff35}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 0 40px #168cff80}
+.btn-outline{background:#ffffff06;border:1px solid var(--border);color:white}.btn-outline:hover{background:#ffffff12;border-color:var(--cyan)}
+.visual{display:grid;place-items:center;min-height:330px;position:relative}
+.orbit{width:270px;height:270px;border-radius:50%;border:1px solid #53cfff40;display:grid;place-items:center;position:relative;animation:rotate 25s linear infinite;box-shadow:0 0 80px #008cff12,inset 0 0 60px #008cff0c}
+.orbit:before,.orbit:after{content:"";position:absolute;border:1px solid #55caff30;border-radius:50%}.orbit:before{inset:25px}.orbit:after{inset:-25px;border-style:dashed}
+.core{width:125px;height:125px;border-radius:50%;display:grid;place-items:center;font-size:47px;background:radial-gradient(circle at 30% 25%,#8deaff,#177bce 45%,#07172e 80%);box-shadow:0 0 50px #39baff70,0 0 100px #168cff30;animation:pulse 4s ease-in-out infinite}
+.orbit-dot{width:12px;height:12px;border-radius:50%;background:var(--cyan);box-shadow:0 0 20px var(--cyan);position:absolute;top:35px;left:35px}
+@keyframes rotate{to{transform:rotate(360deg)}}@keyframes pulse{0%,100%{transform:scale(1);box-shadow:0 0 40px #39baff50}50%{transform:scale(1.07);box-shadow:0 0 75px #39baff90}}
+.visual-label{position:absolute;bottom:0;color:#6f9ab8;font-size:9px;letter-spacing:4px}
+.section-head{display:flex;justify-content:space-between;align-items:end;margin:55px 0 22px;gap:15px}
+.section-head h2{font-size:22px;letter-spacing:-.8px}.section-head p{color:var(--muted);font-size:11px;margin-top:8px}.section-head small{color:var(--cyan);font-size:9px;letter-spacing:2px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.panel{background:linear-gradient(145deg,#111d30b8,#091321d9);border:1px solid var(--border);border-radius:17px;padding:23px;backdrop-filter:blur(15px);transition:.3s}
+.panel:hover{border-color:#55caff55;transform:translateY(-4px);box-shadow:0 15px 40px #0005}
+.stat-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:11px}.stat-icon{font-size:19px;color:var(--cyan)}
+.stat-number{font-size:32px;font-weight:800;margin-top:19px;letter-spacing:-1px}.stat-caption{font-size:10px;color:#71839b;margin-top:7px}
+.create-banner{margin-top:28px;padding:30px;border:1px solid #46baff35;border-radius:19px;background:radial-gradient(ellipse at 90% 10%,#1679c82a,transparent 45%),linear-gradient(120deg,#0d1d35,#091222);display:flex;justify-content:space-between;align-items:center;gap:20px;overflow:hidden}
+.create-banner h2{font-size:20px}.create-banner p{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.8;max-width:440px}.create-symbol{font-size:65px;color:#4fcaff;text-shadow:0 0 35px #32aaff}
+.capsules{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.capsule{position:relative;overflow:hidden;min-height:225px}
+.capsule:after{content:"";position:absolute;width:120px;height:120px;border-radius:50%;background:#168cff;filter:blur(90px);opacity:.18;right:-30px;top:-40px;pointer-events:none}
+.capsule-icon{width:43px;height:43px;border-radius:13px;display:grid;place-items:center;font-size:21px;color:var(--cyan);background:#55caff12;border:1px solid #55caff25;margin-bottom:19px}
+.capsule h3{font-size:15px;margin-bottom:10px}.capsule p{font-size:11px;color:var(--muted);line-height:1.8}
+.status{display:inline-block;padding:7px 10px;border-radius:30px;background:#16334a;color:#68caff;font-size:9px;letter-spacing:1px;margin-top:17px}.status.ready{background:#173c2b;color:#77e8ad}
+.timer{margin-top:13px;font-size:11px;color:var(--cyan)}.capsule-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px;position:relative;z-index:2}
+.small-btn{border-radius:8px;padding:9px 12px;font-size:10px;background:#ffffff0c;border:1px solid var(--border);color:white;cursor:pointer}.small-btn:hover{border-color:var(--cyan)}.small-btn.danger{color:#ff8989}
+.empty{grid-column:1/-1;text-align:center;padding:55px 20px;border:1px dashed #ffffff25;border-radius:17px;color:var(--muted);font-size:12px;line-height:2}.empty-icon{font-size:35px;color:var(--cyan)}
+footer{margin-top:100px;border-top:1px solid var(--border);padding:35px 5%;text-align:center;color:#60738c;font-size:10px;letter-spacing:2px}footer strong{color:#70d8ff}
+.modal{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;background:#020610dc;backdrop-filter:blur(15px);padding:15px}.modal.show{display:flex}
+.modal-box{width:100%;max-width:480px;max-height:90vh;overflow-y:auto;border:1px solid #4bbcff40;border-radius:20px;padding:28px;background:linear-gradient(145deg,#111e33,#08101e);box-shadow:0 0 80px #168cff20;animation:appear .3s ease}
+@keyframes appear{from{opacity:0;transform:translateY(15px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+.modal-head{display:flex;justify-content:space-between;margin-bottom:25px}.modal-head h2{font-size:21px}.close{color:#a8b7c9;background:none;border:none;font-size:25px;cursor:pointer}
+.field{margin-bottom:17px}.field label{display:block;color:#9bb1ca;font-size:11px;margin-bottom:9px}
+.field input,.field textarea{width:100%;background:#050c18;border:1px solid #ffffff19;border-radius:10px;padding:14px;color:white;outline:none;font-family:inherit;font-size:12px}
+.field input:focus,.field textarea:focus{border-color:#4fcaff;box-shadow:0 0 15px #168cff20}.field textarea{min-height:120px;resize:vertical}.field input[type=file]{padding:10px}
+.submit{width:100%;margin-top:8px}.notice{font-size:10px;color:#71849c;line-height:1.7;margin-top:14px}
+@media(max-width:750px){header{height:65px;padding:0 5%}.hero{grid-template-columns:1fr;padding:65px 0 20px;min-height:auto}.hero h1{letter-spacing:-3px}.visual{min-height:310px}.orbit{width:220px;height:220px}.core{width:100px;height:100px}.stats{gap:9px}.panel{padding:15px}.stat-number{font-size:25px}.stat-top{font-size:9px}.capsules{grid-template-columns:1fr}.create-banner{padding:23px}.create-symbol{font-size:42px}.section-head h2{font-size:19px}}
+@media(max-width:390px){.stats{grid-template-columns:1fr}.hero h1{font-size:43px}.create-symbol{display:none}}
+</style>
+</head>
+<body>
+<canvas id="particles"></canvas><div class="ambient one"></div><div class="ambient two"></div>
+<header><div class="logo">FUTURE<span>.</span></div><div class="header-right"><div class="live">SYSTEM ONLINE</div><div class="avatar">F</div></div></header>
+<main class="container">
+<section class="hero">
+<div><div class="eyebrow">A NEW WAY TO EXPERIENCE TIME</div><h1>Beyond<br><span class="gradient">The Present.</span></h1>
+<p class="hero-desc">Waktu terus berjalan. Namun kenangan tidak harus hilang. Simpan cerita, pesan, dan momen berharga hari ini untuk ditemukan kembali di masa depan.</p>
+<div class="hero-actions"><button class="btn btn-primary" onclick="openModal()">CREATE TIME CAPSULE ↗</button><button class="btn btn-outline" onclick="document.getElementById('mycapsules').scrollIntoView()">EXPLORE CAPSULES</button></div></div>
+<div class="visual"><div class="orbit"><div class="orbit-dot"></div><div class="core">✧</div></div><div class="visual-label">TIME IS YOURS TO PRESERVE</div></div>
+</section>
+<div class="section-head"><div><h2>Your Personal Universe</h2><p>Semua kenanganmu, dalam satu ruang.</p></div><small>01 / DASHBOARD</small></div>
+<section class="stats">
+<div class="panel"><div class="stat-top">TOTAL CAPSULES <span class="stat-icon">◈</span></div><div class="stat-number" id="total">0</div><div class="stat-caption">Semua kapsul waktumu</div></div>
+<div class="panel"><div class="stat-top">LOCKED <span class="stat-icon">⌑</span></div><div class="stat-number" id="locked">0</div><div class="stat-caption">Menunggu waktunya tiba</div></div>
+<div class="panel"><div class="stat-top">UNLOCKED <span class="stat-icon">✧</span></div><div class="stat-number" id="opened">0</div><div class="stat-caption">Siap ditemukan kembali</div></div>
+</section>
+<section class="create-banner"><div><div class="eyebrow">YOUR NEXT MEMORY STARTS HERE</div><h2>Send a Message to Your Future.</h2><p>Bagaimana jika kamu bisa mengirim pesan kepada dirimu lima atau sepuluh tahun dari sekarang? Mulailah membuat cerita pertamamu.</p><button class="btn btn-primary" onclick="openModal()">CREATE YOUR CAPSULE +</button></div><div class="create-symbol">◈</div></section>
+<div class="section-head" id="mycapsules"><div><h2>My Time Capsules</h2><p>Kenangan yang kamu simpan untuk masa depan.</p></div><small>02 / MEMORIES</small></div>
+<section class="capsules" id="capsules"></section>
+</main>
+<footer><strong>FUTURE</strong> — YOUR MEMORIES. YOUR FUTURE.<br><br>DESIGNED FOR TOMORROW · © 2026</footer>
+<div class="modal" id="modal"><div class="modal-box">
+<div class="modal-head"><div><div class="eyebrow">CREATE NEW MEMORY</div><h2>Time Capsule ✧</h2></div><button class="close" onclick="closeModal()">×</button></div>
+<form id="capsuleForm">
+<div class="field"><label>CAPSULE NAME</label><input id="title" placeholder="My future self..." required maxlength="80"></div>
+<div class="field"><label>YOUR MESSAGE</label><textarea id="message" placeholder="Dear future me..." required maxlength="5000"></textarea></div>
+<div class="field"><label>UNLOCK DATE</label><input type="datetime-local" id="date" required></div>
+<div class="field"><label>MEMORY PHOTO (OPTIONAL)</label><input type="file" id="media" accept="image/*"></div>
+<button class="btn btn-primary submit" type="submit">SEAL MY CAPSULE ✧</button>
+<p class="notice">Setelah disimpan, kapsul akan menunggu hingga tanggal pembukaan yang telah kamu tentukan.</p>
+</form></div></div>
+<script>
+const canvas=document.getElementById("particles"),ctx=canvas.getContext("2d");let particles=[];
+function resizeCanvas(){canvas.width=window.innerWidth;canvas.height=window.innerHeight}
+function createParticles(){particles=[];for(let i=0;i<65;i++)particles.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:Math.random()*1.5+.3,speed:Math.random()*.25+.05,opacity:Math.random()*.6+.15})}
+function animateParticles(){ctx.clearRect(0,0,canvas.width,canvas.height);particles.forEach(p=>{p.y-=p.speed;if(p.y<0){p.y=canvas.height;p.x=Math.random()*canvas.width}ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=`rgba(104,205,255,${p.opacity})`;ctx.fill()});requestAnimationFrame(animateParticles)}
+resizeCanvas();createParticles();animateParticles();window.addEventListener("resize",()=>{resizeCanvas();createParticles()});
+const KEY="future_premium_capsules";let capsules=JSON.parse(localStorage.getItem(KEY)||"[]");
+function save(){localStorage.setItem(KEY,JSON.stringify(capsules))}
+function escapeHTML(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function openModal(){document.getElementById("modal").classList.add("show");const now=new Date();now.setMinutes(now.getMinutes()-now.getTimezoneOffset());document.getElementById("date").min=now.toISOString().slice(0,16)}
+function closeModal(){document.getElementById("modal").classList.remove("show")}
+document.getElementById("modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal()});
+function formatDate(t){return new Date(t).toLocaleString("id-ID",{day:"numeric",month:"long",year:"numeric",hour:"2-digit",minute:"2-digit"})}
+function countdown(t){let d=t-Date.now();if(d<=0)return"READY TO OPEN ✧";let days=Math.floor(d/86400000),h=Math.floor(d%86400000/3600000),m=Math.floor(d%3600000/60000),s=Math.floor(d%60000/1000);return`${days}d : ${h}h : ${m}m : ${s}s`}
+document.getElementById("capsuleForm").addEventListener("submit",function(e){e.preventDefault();const title=document.getElementById("title").value.trim(),message=document.getElementById("message").value.trim(),date=new Date(document.getElementById("date").value).getTime(),file=document.getElementById("media").files[0];if(!title||!message||!Number.isFinite(date)||date<=Date.now()){alert("Periksa kembali data dan tanggal kapsul.");return}if(file&&file.size>1500000){alert("Foto maksimal 1,5 MB untuk versi demo ini.");return}const create=media=>{capsules.push({id:Date.now(),title,message,date,media});save();render();closeModal();document.getElementById("capsuleForm").reset()};if(file){const reader=new FileReader();reader.onload=()=>create(reader.result);reader.onerror=()=>alert("Foto gagal dibaca.");reader.readAsDataURL(file)}else create(null)});
+function openCapsule(id){const c=capsules.find(x=>x.id===id);if(!c)return;if(Date.now()<c.date){alert("Kapsul masih terkunci. Waktunya belum tiba.");return}const w=window.open("","_blank");if(!w){alert("Izinkan pop-up di browser untuk membuka kapsul.");return}const media=c.media?`<img src="${c.media}" style="max-width:100%;border-radius:15px;margin-top:25px">`:"";w.document.write(`<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>FUTURE — ${escapeHTML(c.title)}</title><style>body{background:#050914;color:white;font-family:Arial,sans-serif;padding:30px 20px;max-width:650px;margin:70px auto;line-height:1.9}.tag{color:#59d5ff;letter-spacing:4px;font-size:11px}h1{font-size:38px}.message{white-space:pre-wrap;color:#cbd8e8;margin-top:30px}.date{color:#8094ad;font-size:12px}</style></head><body><div class="tag">FUTURE · TIME CAPSULE</div><h1>${escapeHTML(c.title)}</h1><p class="date">Opened: ${formatDate(c.date)}</p><hr style="border-color:#ffffff20;margin:30px 0"><div class="message">${escapeHTML(c.message)}</div>${media}<p class="tag" style="margin-top:60px">YOUR MEMORIES. YOUR FUTURE.</p></body></html>`);w.document.close()}
+function deleteCapsule(id){if(!confirm("Apakah kamu yakin ingin menghapus kapsul ini?"))return;capsules=capsules.filter(c=>c.id!==id);save();render()}
+function render(){const el=document.getElementById("capsules"),locked=capsules.filter(c=>Date.now()<c.date).length,opened=capsules.length-locked;document.getElementById("total").textContent=capsules.length;document.getElementById("locked").textContent=locked;document.getElementById("opened").textContent=opened;if(!capsules.length){el.innerHTML='<div class="empty"><div class="empty-icon">◈</div><br>YOUR STORY STARTS HERE<br>Belum ada kapsul waktu. Simpan kenangan pertamamu.</div>';return}el.innerHTML=capsules.slice().sort((a,b)=>a.date-b.date).map(c=>{const isLocked=Date.now()<c.date;return`<article class="panel capsule"><div class="capsule-icon">◈</div><h3>${escapeHTML(c.title)}</h3><p>UNLOCK DATE<br>${formatDate(c.date)}</p><span class="status ${isLocked?"":"ready"}">${isLocked?"◉ LOCKED":"✧ READY TO OPEN"}</span><div class="timer">${countdown(c.date)}</div><div class="capsule-actions"><button class="small-btn" onclick="openCapsule(${c.id})">${isLocked?"VIEW STATUS":"OPEN CAPSULE"}</button><button class="small-btn danger" onclick="deleteCapsule(${c.id})">DELETE</button></div></article>`}).join("")}
+render();setInterval(render,1000);
+</script>
+</body>
+</html>
